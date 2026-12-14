@@ -98,7 +98,7 @@ export default function Services() {
 
   return (
     <>
-      <title>{`Services — ${site.name}`}</title>
+      <title>{`Services · ${site.name}`}</title>
       <meta
         name="description"
         content={`${site.name} is open to work: full-time and part-time roles, Shopify stores, portfolio websites, custom web projects and internships.`}
@@ -118,8 +118,8 @@ export default function Services() {
       >
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <p className="max-w-[50ch] text-lg leading-relaxed text-fg/80">
-            I’m a {site.role.toLowerCase()} working full-time as a {job.title} — {liveStores} live stores so far. I’m open to a permanent role
-            and take on freelance work alongside it, from quick portfolio sites to full custom builds.
+            I’m a {site.role.toLowerCase()} and freelance {job.title}, with {liveStores} live stores shipped so far. I’m open to a permanent role
+            and keep taking on freelance work, from quick portfolio sites to full custom builds.
           </p>
           <div className="flex flex-wrap gap-3">
             <Button to="/contact">Get in touch</Button>
@@ -182,7 +182,7 @@ export default function Services() {
                   ['Type', 'Full-time · Part-time · Remote'],
                   ['Based in', `${site.location.city}, ${site.location.short.split(', ')[1]}`],
                   ['Time zone', `${site.location.timeZoneLabel} (UTC+2)`],
-                  ['Now', `${job.title}`],
+                  ['Now', `Freelance ${job.title}`],
                   ['Shipped', `${liveStores} live stores`],
                 ].map(([k, v]) => (
                   <div key={k} className="flex flex-col justify-between gap-6 bg-fg p-6 md:p-7">

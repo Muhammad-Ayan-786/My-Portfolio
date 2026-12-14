@@ -8,6 +8,8 @@ import Logo from '../ui/Logo'
 
 const COLUMNS = 6
 const WORDS = [...roadmap.map((r) => r.title), 'Full-Stack']
+/** Share of the 0–100 count each roadmap stage gets (25 for four stages, 20 for five…). */
+const PER_STAGE = 100 / roadmap.length
 const VISITED_KEY = 'ma-visited'
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms))
@@ -26,7 +28,7 @@ const hasVisited = () => {
  * The first impression.
  * 1. Interface slides in from behind masks.
  * 2. An odometer counts to 100 in uneven bursts (waits for fonts + assets),
- *    while the word roller walks the path: Frontend → Backend → Gen AI → DevOps
+ *    while the word roller walks the path (one stop per roadmap stage)
  *    and lands on "Full-Stack".
  * 3. Everything slides out, then six ink columns and six accent columns lift
  *    in a staggered wave to reveal the site — the hero animates in underneath.
@@ -89,8 +91,8 @@ export default function Preloader() {
       bar.style.transform = `scaleX(${v / 100})`
       glow.style.transform = `translate(25%, 35%) scale(${0.4 + v / 140})`
       glow.style.opacity = 0.25 + v / 160
-      stages.forEach((el, i) => (el.dataset.on = String(v >= (i + 1) * 25 - 1)))
-      const w = v >= 100 ? WORDS.length - 1 : Math.min(WORDS.length - 2, Math.floor(v / 25))
+      stages.forEach((el, i) => (el.dataset.on = String(v >= Math.round((i + 1) * PER_STAGE) - 1)))
+      const w = v >= 100 ? WORDS.length - 1 : Math.min(WORDS.length - 2, Math.floor(v / PER_STAGE))
       if (w !== lastWord) {
         lastWord = w
         gsap.to(list, { yPercent: (-w * 100) / WORDS.length, duration: 0.8, ease: 'expo.out', overwrite: true })
@@ -105,14 +107,15 @@ export default function Preloader() {
         gsap
           .timeline({ defaults: { ease: 'expo.out' } })
           .from(q('.pl-in'), { yPercent: 115, duration: fast ? 0.7 : 1.2, stagger: 0.04 })
-          .from(q('.pl-fade'), { autoAlpha: 0, duration: 0.8, stagger: 0.05 }, '<0.1')
           .from(q('.pl-track'), { scaleX: 0, duration: 1, ease: 'expo.inOut' }, '<'),
       )
       await wait(fast ? 250 : 550)
       if (cancelled) return
 
       // 2 — count in bursts
-      const steps = fast ? [[86, 0.5]] : [[24, 0.55], [49, 0.5], [74, 0.55], [92, 0.45]]
+      // one burst per stage boundary (24 · 49 · 74 for four stages), then 92; total time stays ~2s whatever the stage count
+      const bursts = Array.from({ length: roadmap.length - 1 }, (_, i) => [Math.round((i + 1) * PER_STAGE) - 1, 1.6 / (roadmap.length - 1)])
+      const steps = fast ? [[86, 0.5]] : [...bursts, [92, 0.45]]
       for (const [to, d] of steps) {
         await ctx.add(() => gsap.to(counter, { v: to, duration: d, ease: 'power3.inOut', onUpdate: render }))
         if (cancelled) return
@@ -129,7 +132,6 @@ export default function Preloader() {
         gsap
           .timeline({ onComplete: () => setDone(true) })
           .to(q('.pl-in'), { yPercent: -115, duration: 0.6, stagger: 0.02, ease: 'expo.in' })
-          .to(q('.pl-fade'), { autoAlpha: 0, duration: 0.4 }, '<')
           .to(glow, { scale: 4, autoAlpha: 0, duration: 0.9, ease: 'expo.in' }, '<')
           .add(finish, '-=0.3')
           .to(q('.pl-col'), { yPercent: -100, duration: 1.05, stagger: { each: 0.045, from: 'start' }, ease: 'expo.inOut' }, '<')
@@ -205,7 +207,7 @@ export default function Preloader() {
 
           {/* Bottom: stages + counter */}
           <div className="flex flex-col-reverse gap-8 md:flex-row md:items-end md:justify-between">
-            <ol className="grid grid-cols-2 gap-x-8 gap-y-3 sm:flex sm:gap-8">
+            <ol className="grid grid-cols-2 gap-x-8 gap-y-3 sm:flex sm:flex-wrap sm:gap-x-8">
               {roadmap.map((stage) => (
                 <li key={stage.id} className="overflow-hidden">
                   <span

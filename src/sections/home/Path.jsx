@@ -140,13 +140,13 @@ export default function Path() {
               <SectionLabel index="02">The path</SectionLabel>
               <div>
                 <RevealText as="h2" type="chars" id="path-title" className="type-display text-[clamp(3.6rem,8vw,8.5rem)]">
-                  Four stages.
+                  Five stages.
                 </RevealText>
                 <RevealText as="p" type="words" className="type-serif text-[clamp(2.6rem,5.5vw,6rem)] leading-none text-accent">
                   One engineer.
                 </RevealText>
                 <p className="mt-8 max-w-[40ch] text-base leading-relaxed text-muted md:text-lg">
-                  Full stack isn’t a title — it’s a route. Two stages are behind me, one is under my hands right now, and the next is already
+                  Full stack isn’t a title. It’s a route. Three stages are behind me, one is under my hands right now, and the next is already
                   mapped out.
                 </p>
               </div>

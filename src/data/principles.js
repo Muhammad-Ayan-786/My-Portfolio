@@ -10,7 +10,7 @@ export const principles = [
   },
   {
     title: 'Systems, not screens',
-    description: 'Tokens, components and data-driven content — so the next feature is a config change, not a rewrite.',
+    description: 'Tokens, components and data-driven content, so the next feature is a config change, not a rewrite.',
   },
   {
     title: 'Always shipping',

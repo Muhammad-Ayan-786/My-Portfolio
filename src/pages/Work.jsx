@@ -26,7 +26,7 @@ function ProjectCard({ project, index, total }) {
         <div className="relative aspect-video overflow-hidden md:col-span-8 md:self-center">
           <img
             src={project.image}
-            alt={`${project.title} — ${project.summary}`}
+            alt={`${project.title}: ${project.summary}`}
             width="1920"
             height="1080"
             loading={index < 2 ? 'eager' : 'lazy'}
@@ -46,7 +46,7 @@ function ProjectCard({ project, index, total }) {
 
           <div>
             <p className="type-label mb-3 text-muted">
-              {project.year} — {project.role}
+              {project.year} · {project.role}
             </p>
             <h2 className="type-display text-[clamp(2.4rem,3.6vw,4.5rem)] transition-colors duration-500 group-hover:text-accent">{project.title}</h2>
             <p className="mt-4 max-w-[40ch] text-[0.95rem] leading-relaxed text-fg/80">{project.summary}</p>
@@ -99,7 +99,7 @@ export default function Work() {
 
   return (
     <>
-      <title>{`Work — ${site.name}`}</title>
+      <title>{`Work · ${site.name}`}</title>
       <meta
         name="description"
         content={`Work by ${site.name}: live Shopify stores (${clients.map((c) => c.name).join(', ')}) and personal projects (${projects.map((p) => p.title).join(', ')}).`}
@@ -113,7 +113,7 @@ export default function Work() {
         aside={`(${String(clients.length).padStart(2, '0')} client · ${String(projects.length).padStart(2, '0')} personal)`}
       >
         <p className="max-w-[52ch] text-lg leading-relaxed text-fg/80">
-          Live Shopify stores I’ve built for real brands as a {job.title.toLowerCase()} — and the personal products, experiments and hackathon
+          Live Shopify stores I’ve built for real brands as a freelance {job.title.toLowerCase()}, and the personal products, experiments and hackathon
           builds that got me here, each one a step from frontend to full stack.
         </p>
       </PageHeader>
@@ -184,8 +184,8 @@ export default function Work() {
             The next projects here <span className="type-serif text-accent-2">will think.</span>
           </h2>
           <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-fg/80">
-            I’m currently building with {site.currently} — LLM-powered features, retrieval and AI-native interfaces. They’ll land on this page
-            soon, followed by projects deployed with a full {site.next} pipeline.
+            LLM-powered features, retrieval and AI-native interfaces are on the bench. They’ll land on this page soon, containerised and
+            shipped through a full {site.currently} pipeline.
           </p>
         </div>
       </Reveal>

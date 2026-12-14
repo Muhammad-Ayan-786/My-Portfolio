@@ -94,7 +94,7 @@ export default function OpenTo() {
           <Reveal className="lg:col-span-5">
             <p className="text-lg leading-relaxed text-fg/80">
               Hiring for a full-time or part-time role? That’s my top priority right now. Need a store, a portfolio or a product built? I take on
-              freelance work too — based in {site.location.city}, working remotely.
+              freelance work too. Based in {site.location.city}, working remotely.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button to="/services">See services</Button>

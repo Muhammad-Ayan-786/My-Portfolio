@@ -39,26 +39,22 @@ export default function IntroDock() {
       gsap.set('.dock-stage', { opacity: 0, y: 26 })
       gsap.set('.dock-icon', { scale: 0 })
       gsap.set('.dock-cta', { opacity: 0, y: 44, scale: 0.8 })
-      gsap.set('.dock-handle, .dock-rule', { scaleX: 0 })
+      gsap.set('.dock-rule', { scaleX: 0 })
 
       gsap
         .timeline({
           scrollTrigger: { trigger: ref.current, start: 'top 64%', once: true, onEnter: () => setShown(true) },
         })
-        .to('.dock-handle', { scaleX: 1, duration: 0.9, ease: 'expo.out' })
-        .to('.dock-stage', { opacity: 1, y: 0, duration: 0.9, stagger: 0.12, ease: 'expo.out' }, 0.45)
-        .to('.dock-icon', { scale: 1, duration: 0.7, stagger: 0.12, ease: 'back.out(3)' }, 0.5)
-        .to('.dock-cta', { opacity: 1, y: 0, scale: 1, duration: 1, stagger: 0.12, ease: 'back.out(1.7)' }, 0.85)
-        .to('.dock-rule', { scaleX: 1, duration: 1.6, ease: 'expo.inOut' }, 0.3)
+        .to('.dock-stage', { opacity: 1, y: 0, duration: 0.9, stagger: 0.12, ease: 'expo.out' }, 0.3)
+        .to('.dock-icon', { scale: 1, duration: 0.7, stagger: 0.12, ease: 'back.out(3)' }, 0.35)
+        .to('.dock-cta', { opacity: 1, y: 0, scale: 1, duration: 1, stagger: 0.12, ease: 'back.out(1.7)' }, 0.7)
+        .to('.dock-rule', { scaleX: 1, duration: 1.6, ease: 'expo.inOut' }, 0.15)
     },
     { scope: ref },
   )
 
   return (
-    <div ref={ref} className="container-x pb-4 pt-5 md:pt-6">
-      {/* sheet handle */}
-      <span aria-hidden="true" className="dock-handle mx-auto mb-10 block h-1 w-12 rounded-full bg-fg/15 md:mb-14" />
-
+    <div ref={ref} className="container-x pb-4 pt-16 md:pt-24">
       <div className="grid items-end gap-10 md:grid-cols-12">
         <RevealText
           as="p"

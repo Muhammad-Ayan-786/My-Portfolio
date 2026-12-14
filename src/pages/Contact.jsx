@@ -16,8 +16,8 @@ const slide = { initial: { opacity: 0, y: 30 }, animate: { opacity: 1, y: 0 }, e
 
 /** Fallback: the same message, pre-filled in the visitor's mail app. */
 const mailtoFor = ({ name = '', email = '', message = '', interest = INTERESTS[0] } = {}) => {
-  const subject = `${interest}${name ? ` — from ${name}` : ''}`
-  const body = message ? `${message}\n\n— ${name} (${email})` : ''
+  const subject = `${interest}${name ? ` · from ${name}` : ''}`
+  const body = message ? `${message}\n\n${name} (${email})` : ''
   return `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 }
 
@@ -112,7 +112,7 @@ export default function Contact() {
       setFieldErrors(json.fields || {})
       setError(json.error || 'Something went wrong.')
     } catch {
-      setError('Network hiccup — the message didn’t go through.')
+      setError('Network hiccup. The message didn’t go through.')
     }
     setStatus('error')
   }
@@ -132,7 +132,7 @@ export default function Contact() {
 
   return (
     <>
-      <title>{`Contact — ${site.name}`}</title>
+      <title>{`Contact · ${site.name}`}</title>
       <meta name="description" content={`Get in touch with ${site.name} for freelance work, internships or collaborations.`} />
 
       <PageHeader index="05" label="Contact" title="Let’s talk" accent="about what you’re building." aside={<LocalTime />} />
@@ -234,7 +234,7 @@ export default function Contact() {
                       Message <span className="type-serif text-accent">sent.</span>
                     </p>
                     <p className="mt-6 max-w-[40ch] text-lg text-fg/80">
-                      Thanks{firstName && `, ${firstName}`} — it’s in my inbox. I usually reply within a day or two
+                      Thanks{firstName && `, ${firstName}`}! It’s in my inbox. I usually reply within a day or two
                       {draft?.email && (
                         <>
                           {' '}
@@ -320,8 +320,8 @@ export default function Contact() {
                                 Try again, or{' '}
                                 <a href={mailtoFor(draft || {})} className="underline decoration-accent underline-offset-4">
                                   send it from your email app
-                                </a>{' '}
-                                — everything’s already filled in.
+                                </a>
+                                . Everything’s already filled in.
                               </p>
                             )}
                           </div>

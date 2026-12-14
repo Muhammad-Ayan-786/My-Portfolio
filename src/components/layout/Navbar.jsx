@@ -62,7 +62,7 @@ export default function Navbar() {
       <header ref={ref} className="fixed inset-x-0 top-0 z-[100]">
         <nav className="container-x flex h-[var(--nav-h)] items-center justify-between gap-4" aria-label="Main">
           {/* Brand */}
-          <TransitionLink to="/" className="nav-item group flex items-center gap-3" aria-label={`${site.name} — home`}>
+          <TransitionLink to="/" className="nav-item group flex items-center gap-3" aria-label={`${site.name}, home`}>
             <span className="grid size-11 place-items-center rounded-full border border-line bg-bg/60 backdrop-blur-md transition-colors duration-500 group-hover:border-fg">
               <Logo className="w-6 text-fg" />
             </span>
@@ -70,7 +70,7 @@ export default function Navbar() {
               <span className="roll">
                 <span data-text={site.role}>{site.name}</span>
               </span>
-              <span className="text-muted">©{String(new Date().getFullYear()).slice(2)} — {site.location.short}</span>
+              <span className="text-muted">©{String(new Date().getFullYear()).slice(2)} · {site.location.short}</span>
             </span>
           </TransitionLink>
 

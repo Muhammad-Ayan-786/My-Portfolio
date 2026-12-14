@@ -24,7 +24,7 @@ function IdCard() {
       <div className="relative flex h-full flex-col justify-between [transform:translateZ(40px)]">
         <div className="flex items-start justify-between">
           <Logo className="w-14 text-fg" />
-          <span className="type-label rounded-full border border-line px-3 py-1.5">Dev ID — {new Date().getFullYear()}</span>
+          <span className="type-label rounded-full border border-line px-3 py-1.5">Dev ID · {new Date().getFullYear()}</span>
         </div>
         <div>
           <p className="type-label text-muted">Name</p>
@@ -114,7 +114,7 @@ function Timeline() {
             <div className={`${i % 2 ? 'md:col-start-2 md:pl-20' : 'md:pr-20 md:text-right'}`}>
               <p className={`tl-anim type-label ${entry.current ? 'text-accent' : 'text-muted'}`}>
                 {entry.period}
-                {entry.current && ' — you are here'}
+                {entry.current && ' · you are here'}
               </p>
               <h3 className="tl-anim type-display mt-3 text-[clamp(2.2rem,4.4vw,4.6rem)]">{entry.title}</h3>
               <p className={`tl-anim mt-4 max-w-[46ch] text-lg leading-relaxed text-fg/80 ${i % 2 ? '' : 'md:ml-auto'}`}>{entry.description}</p>
@@ -145,11 +145,14 @@ const fillLast = (i, n) => {
 export default function About() {
   const now = roadmap.find((r) => r.status === 'current')
   const next = roadmap.find((r) => r.status === 'next')
+  // Once the last stage is in progress there is no "next": show the stage just finished beside it instead.
+  const justDone = roadmap.findLast((r) => r.status === 'complete')
+  const board = next ? [now, next] : [justDone, now]
 
   return (
     <>
-      <title>{`About — ${site.name}`}</title>
-      <meta name="description" content={`About ${site.name}: a ${site.role.toLowerCase()} based in ${site.location.city}, now building with ${site.currently}.`} />
+      <title>{`About · ${site.name}`}</title>
+      <meta name="description" content={`About ${site.name}: a ${site.role.toLowerCase()} based in ${site.location.city}, now going deep on ${site.currently}.`} />
 
       <PageHeader index="04" label="About" title="About" accent="the human behind the stack." aside={site.location.short} />
 
@@ -158,7 +161,7 @@ export default function About() {
         <div className="md:col-span-7">
           <SectionLabel index="01">Who I am</SectionLabel>
           <RevealText as="p" className="mt-8 text-[clamp(1.7rem,3.3vw,3.3rem)] font-medium leading-[1.12] tracking-[-0.03em]">
-            I’m {site.fullName} — a developer from {site.location.city} who fell for the web because it sits exactly where engineering meets
+            I’m {site.fullName}, a developer from {site.location.city} who fell for the web because it sits exactly where engineering meets
             design.
           </RevealText>
           <Reveal className="mt-10 grid gap-6 text-lg leading-relaxed text-fg/80 md:grid-cols-2">
@@ -167,8 +170,8 @@ export default function About() {
               to build the servers, APIs and databases behind them.
             </p>
             <p>
-              Today I’m going deep on {site.currently} — teaching products to understand and generate — and {site.next} is next, so everything
-              I build can ship and scale on its own.
+              Then I taught them to think with Generative AI. Today I’m going deep on {site.currently} (containers, pipelines and the cloud)
+              so everything I build can ship and scale on its own. After that: {site.next}.
             </p>
           </Reveal>
           <Reveal className="mt-10 flex flex-wrap gap-3">
@@ -188,10 +191,10 @@ export default function About() {
       {/* Now / Next */}
       <section className="container-x pb-24 md:pb-40" aria-labelledby="now-title">
         <SectionLabel index="02">
-          <span id="now-title">Now & next</span>
+          <span id="now-title">{next ? 'Now & next' : 'Just done & now'}</span>
         </SectionLabel>
         <Reveal className="mt-10 grid gap-4 md:grid-cols-2">
-          {[now, next].filter(Boolean).map((stage) => (
+          {board.filter(Boolean).map((stage) => (
             <div
               key={stage.id}
               className={`relative overflow-hidden rounded-[1.75rem] border p-8 md:p-12 ${

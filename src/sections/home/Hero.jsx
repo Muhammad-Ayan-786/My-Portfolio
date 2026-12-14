@@ -13,15 +13,15 @@ const Chars = ({ text }) =>
   ))
 
 /**
- * The hero is a fixed stage: it sticks to the viewport while the rest of the page
- * (.home-sheet in pages/Home.jsx) slides up over it. Only the name, the character and
- * the essentials live here — tagline, path and buttons sit at the top of the sheet (IntroDock).
+ * Full-screen opener: the name framing the character. It scrolls away like any section;
+ * on the way out the two halves of the name drift apart and the character sinks back.
+ * Tagline, path and buttons follow straight after it (IntroDock).
  */
 export default function Hero() {
   const ref = useRef(null)
   const nameRef = useRef(null)
   const coveredRef = useRef(false)
-  const [covered, setCovered] = useState(false) // true once the sheet hides the hero completely
+  const [covered, setCovered] = useState(false) // true once the hero has scrolled out of view
   const { play, delay } = useIntro()
 
   // "Paint" spotlight: the cursor reveals a gradient inside the solid letters.
@@ -83,43 +83,39 @@ export default function Hero() {
     { scope: ref, dependencies: [play] },
   )
 
-  // The sheet slides over: the stage sinks back, dims, and switches off once fully covered
+  // Scrolling away: the name splits apart, the character sinks and fades; off-screen, the animation loops pause
   useGSAP(
     () => {
-      const sheet = document.querySelector('.home-sheet')
-      if (!sheet) return
       const cover = (v) => {
         coveredRef.current = v
         setCovered(v)
       }
-      const st = { trigger: sheet, start: 'top bottom', end: 'top top', scrub: true }
+      const st = { trigger: ref.current, start: 'top top', end: 'bottom top', scrub: true }
       if (!prefersReducedMotion()) {
-        gsap.to('.hero-row-1', { xPercent: -10, ease: 'none', scrollTrigger: st })
-        gsap.to('.hero-row-2', { xPercent: 8, ease: 'none', scrollTrigger: st })
-        gsap.to('.hero-stage', { scale: 0.9, yPercent: -4, ease: 'none', scrollTrigger: st })
-        gsap.to('.hero-canvas-wrap', { yPercent: 6, ease: 'none', scrollTrigger: st })
-        gsap.to('.hero-dim', { opacity: 0.6, ease: 'none', scrollTrigger: st })
+        gsap.to('.hero-row-1', { xPercent: -14, ease: 'none', scrollTrigger: st })
+        gsap.to('.hero-row-2', { xPercent: 12, ease: 'none', scrollTrigger: st })
+        gsap.to('.hero-canvas-wrap', { yPercent: 22, opacity: 0.25, ease: 'none', scrollTrigger: st })
+        gsap.to('.hero-meta, .hero-bottom', { opacity: 0, ease: 'none', scrollTrigger: { ...st, end: '45% top' } })
       }
-      ScrollTrigger.create({ trigger: sheet, start: 'top bottom', end: 'top top', onLeave: () => cover(true), onEnterBack: () => cover(false) })
+      ScrollTrigger.create({ trigger: ref.current, start: 'top top', end: 'bottom top', onLeave: () => cover(true), onEnterBack: () => cover(false) })
     },
     { scope: ref },
   )
 
   return (
     <>
-      {/* ScrollRail marker — the section below is sticky, so it can't be measured itself */}
-      <span data-rail-mark="Intro" data-rail-index="00" aria-hidden="true" className="block h-0" />
-
       <section
         ref={ref}
+        data-rail-mark="Intro"
+        data-rail-index="00"
         aria-label="Introduction"
-        className={`sticky top-0 z-0 h-[100svh] min-h-[600px] overflow-hidden ${covered ? 'invisible' : ''}`}
+        className="relative h-[100svh] min-h-[600px] overflow-hidden"
       >
         <div className="hero-stage relative h-full origin-top">
           <div className="container-x relative flex h-full flex-col justify-between pb-6 pt-[calc(var(--nav-h)+1.5rem)] max-md:z-10 md:pb-8">
             {/* Meta row */}
-            <div className="type-label grid grid-cols-2 gap-4 text-muted md:grid-cols-3">
-              <span className="hero-fade">(Portfolio — {new Date().getFullYear()})</span>
+            <div className="hero-meta type-label grid grid-cols-2 gap-4 text-muted md:grid-cols-3">
+              <span className="hero-fade">(Portfolio · {new Date().getFullYear()})</span>
               <span className="hero-fade hidden text-center md:block">
                 Currently → <span className="text-fg">{site.currently}</span>
               </span>
@@ -132,7 +128,7 @@ export default function Hero() {
             <h1
               ref={nameRef}
               className="type-display relative flex flex-1 select-none flex-col justify-between py-[3svh] text-[length:clamp(4.6rem,min(22vw,25svh),23rem)]"
-              aria-label={`${site.name} — ${site.role}`}
+              aria-label={`${site.name}, ${site.role}`}
             >
               <span className="hero-row-1 flex items-end overflow-hidden pb-[0.04em]" aria-hidden="true">
                 <Chars text={site.firstName.toUpperCase()} />
@@ -144,7 +140,7 @@ export default function Hero() {
             </h1>
 
             {/* Bottom */}
-            <div>
+            <div className="hero-bottom">
               <div className="hero-line mb-5 h-px origin-left bg-line" />
               <div className="flex items-end justify-between gap-6">
                 <div>
@@ -173,9 +169,13 @@ export default function Hero() {
             {/* phones: the text sits over him, so fade his sweater into the page behind it */}
             <div className="absolute inset-x-0 bottom-0 h-[36svh] bg-gradient-to-t from-bg via-bg/85 to-transparent md:hidden" />
           </div>
-        </div>
 
-        <div className="hero-dim pointer-events-none absolute inset-0 bg-ink opacity-0" />
+          {/* desktop: his sweater melts into the page (fixed to the hero edge, so it stays put while he sinks) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-0 left-1/2 h-[22svh] w-[min(46vw,660px)] -translate-x-1/2 bg-gradient-to-t from-bg via-bg/70 to-transparent [mask-image:linear-gradient(to_right,transparent,black_25%,black_75%,transparent)] max-md:hidden"
+          />
+        </div>
       </section>
     </>
   )

@@ -14,7 +14,7 @@ export const site = {
 
   // Short line used under the hero name and in meta descriptions
   tagline:
-    'I design and engineer digital products end to end — expressive interfaces, the APIs behind them, and now the intelligence inside them.',
+    'I design and engineer digital products end to end: expressive interfaces, the APIs behind them, and now the intelligence inside them.',
 
   location: {
     city: 'Johannesburg',
@@ -31,12 +31,12 @@ export const site = {
 
   availability: {
     open: true,
-    label: 'Open to work — jobs, freelance & Shopify',
+    label: 'Open to work: jobs, freelance & Shopify',
   },
 
   // What you are focused on right now (shown in hero + about page)
-  currently: 'Generative AI',
-  next: 'DevOps',
+  currently: 'DevOps',
+  next: 'System Design',
 
   socials: [
     { label: 'GitHub', handle: '@Muhammad-Ayan-786', href: 'https://github.com/Muhammad-Ayan-786' },

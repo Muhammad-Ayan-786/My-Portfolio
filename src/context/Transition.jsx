@@ -89,7 +89,7 @@ export function TransitionProvider({ children }) {
         <div className="pt-layer absolute inset-0 bg-accent-2" />
         <div className="pt-layer absolute inset-0 bg-accent" />
         <div className="pt-layer absolute inset-0 flex flex-col items-center justify-center bg-ink text-bone">
-          <span className="pt-meta type-label mb-6 text-bone/60">Loading — {new Date().getFullYear()}</span>
+          <span className="pt-meta type-label mb-6 text-bone/60">Loading · {new Date().getFullYear()}</span>
           <div className="type-display flex overflow-hidden pb-[0.06em] text-[clamp(3.5rem,13vw,13rem)]">
             {label.split('').map((ch, i) => (
               <span key={`${label}-${i}`} className="pt-char inline-block whitespace-pre">

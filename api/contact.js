@@ -108,7 +108,7 @@ export default async function handler(req, res) {
 
   const ip = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown').split(',')[0].trim()
   if (rateLimited(ip)) {
-    return res.status(429).json({ ok: false, error: 'Too many messages — please try again in a little while.' })
+    return res.status(429).json({ ok: false, error: 'Too many messages. Please try again in a little while.' })
   }
 
   const { data, errors } = validate(body)
@@ -123,7 +123,7 @@ export default async function handler(req, res) {
   }
 
   const { html, text } = renderEmail(data)
-  const subject = `${data.interest} — from ${data.name}`.replace(/[\r\n]+/g, ' ')
+  const subject = `${data.interest} · from ${data.name}`.replace(/[\r\n]+/g, ' ')
 
   try {
     const r = await fetch('https://api.resend.com/emails', {

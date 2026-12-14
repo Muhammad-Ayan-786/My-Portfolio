@@ -52,9 +52,9 @@ export default function Manifesto() {
       </SectionLabel>
 
       <ScrubText className="mt-10 max-w-[26ch] text-[clamp(2rem,4.9vw,5.4rem)] font-semibold leading-[1.02] tracking-[-0.035em]">
-        I’m {site.firstName} — a full-stack engineer who builds the <em className="type-serif text-accent">whole thing.</em> Pixel-perfect
+        I’m {site.firstName}, a full-stack engineer who builds the <em className="type-serif text-accent">whole thing.</em> Pixel-perfect
         interfaces, the APIs that power them, and now the <em className="type-serif text-accent-2">intelligence</em> inside them.
-        By day I ship <em className="type-serif text-accent">Shopify stores</em> for real brands. Frontend and backend: done.{' '}
+        As a freelancer I’ve shipped <em className="type-serif text-accent">Shopify stores</em> for real brands. Frontend, backend and AI: done.{' '}
         {site.currently}: building. {site.next}: next.
       </ScrubText>
 

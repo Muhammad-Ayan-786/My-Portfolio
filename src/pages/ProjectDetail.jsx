@@ -61,7 +61,7 @@ function CaseStudy({ project, next }) {
 
   return (
     <article ref={ref}>
-      <title>{`${project.title} — Case study — ${site.name}`}</title>
+      <title>{`${project.title} · Case study · ${site.name}`}</title>
       <meta name="description" content={project.summary} />
 
       <header className="container-x pt-[calc(var(--nav-h)+3.5rem)] md:pt-[calc(var(--nav-h)+5rem)]">

@@ -29,8 +29,8 @@ export default function NotFound() {
 
   return (
     <section ref={ref} className="container-x flex min-h-[100svh] flex-col items-center justify-center pb-16 pt-[var(--nav-h)] text-center">
-      <title>{`Lost — ${site.name}`}</title>
-      <p className="nf-fade type-label text-muted">Error 404 — page not found</p>
+      <title>{`Lost · ${site.name}`}</title>
+      <p className="nf-fade type-label text-muted">Error 404 · page not found</p>
       <h1 className="type-display mt-6 flex overflow-hidden text-[clamp(9rem,38vw,34rem)] leading-[0.8]" aria-label="404">
         <span className="nf-digit inline-block">4</span>
         <span className="nf-digit type-serif inline-block text-accent">0</span>

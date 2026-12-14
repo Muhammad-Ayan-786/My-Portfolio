@@ -39,7 +39,7 @@ export const projects = [
     stack: ['React', 'Redux Toolkit', 'Tailwind CSS'],
     summary: 'A job-hunt command centre for applications, interviews and follow-ups.',
     description:
-      'Job hunting is chaos: dozens of applications, interview stages and follow-ups scattered across tabs. CareerTrack turns that chaos into a single, structured pipeline — built during a Redux Toolkit hackathon, with state modelled so every application moves cleanly from one stage to the next.',
+      'Job hunting is chaos: dozens of applications, interview stages and follow-ups scattered across tabs. CareerTrack turns that chaos into a single, structured pipeline. Built during a Redux Toolkit hackathon, with state modelled so every application moves cleanly from one stage to the next.',
     highlights: [
       'Pipeline view for every application stage',
       'Normalised Redux Toolkit state',
@@ -59,7 +59,7 @@ export const projects = [
     stack: ['JavaScript', 'HTML', 'CSS'],
     summary: 'A real-time productivity dashboard with zero frameworks and minimal render cost.',
     description:
-      'A real-time monitoring dashboard written in plain JavaScript. No framework, no virtual DOM — just careful DOM updates, well-structured state and visual representations of data that stay responsive as everything changes.',
+      'A real-time monitoring dashboard written in plain JavaScript. No framework, no virtual DOM. Just careful DOM updates, well-structured state and visual representations of data that stay responsive as everything changes.',
     highlights: [
       'Framework-free, hand-rolled state management',
       'Live-updating widgets with minimal re-rendering',
@@ -79,7 +79,7 @@ export const projects = [
     stack: ['JavaScript', 'HTML', 'CSS'],
     summary: 'A personal finance tracker that shows where the money actually goes.',
     description:
-      'FinPro Track records income and expenses and turns them into spending patterns you can actually read. Built with vanilla JavaScript to master the fundamentals — data handling, persistence and UI updates without a framework to lean on.',
+      'FinPro Track records income and expenses and turns them into spending patterns you can actually read. Built with vanilla JavaScript to master the fundamentals: data handling, persistence and UI updates without a framework to lean on.',
     highlights: [
       'Income & expense tracking',
       'Spending-pattern breakdowns',
